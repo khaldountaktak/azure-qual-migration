@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="decision-qual" name="Décision de rattachement">
+    <mxGraphModel page="1" pageWidth="1440" pageHeight="810" grid="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" value="&lt;div style=&quot;font-size:40px;color:#17364A;font-weight:bold&quot;&gt;Quel parent pour un abonnement de Connectivity ?&lt;/div&gt;" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;verticalAlign=middle;text;strokeColor=none;fillColor=none;align=left;">
+          <mxGeometry as="geometry" x="48" y="22" width="1350" height="65" />
+        </mxCell>
+        <mxCell id="rule" parent="1" value="&lt;div style=&quot;font-size:22px;color:#17364A;font-weight:normal&quot;&gt;Chaque MG cible dépend de la copie de son parent source. Les deux racines AZURE-LANDING-ZONE sont sœurs sous le Tenant Root Group.&lt;/div&gt;" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;verticalAlign=middle;rounded=1;arcSize=12;align=left;spacingLeft=20;fillColor=#EDF4F7;strokeColor=none;">
+          <mxGeometry as="geometry" x="48" y="93" width="1344" height="69" />
+        </mxCell>
+        <mxCell id="source" parent="1" value="&lt;div style=&quot;font-size:15px;color:#537180;font-weight:bold&quot;&gt;PARENT LU DANS L’INVENTAIRE&lt;/div&gt;&lt;div style=&quot;font-size:27px;color:#17364A;font-weight:bold&quot;&gt;Platform  →  ALZ-Platform-Connectivity&lt;/div&gt;" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;verticalAlign=middle;rounded=1;arcSize=12;fillColor=#F4F7F9;strokeColor=#C6D4D9;">
+          <mxGeometry as="geometry" x="282" y="187" width="876" height="78" />
+        </mxCell>
+        <mxCell id="target" parent="1" value="&lt;div style=&quot;font-size:15px;color:#AAE3DE;font-weight:bold&quot;&gt;COPIE DÉSIGNÉE PAR LE MAPPING&lt;/div&gt;&lt;div style=&quot;font-size:28px;color:#FFFFFF;font-weight:bold&quot;&gt;Platform-V2  →  qual-connectivity&lt;/div&gt;" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;verticalAlign=middle;rounded=1;arcSize=12;fillColor=#123F50;strokeColor=none;">
+          <mxGeometry as="geometry" x="282" y="303" width="876" height="80" />
+        </mxCell>
+        <mxCell id="source-target" parent="1" source="source" target="target" edge="1" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#668390;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="choice" parent="1" value="&lt;div style=&quot;font-size:19px;color:#17364A;font-weight:bold&quot;&gt;Quel choix pour&lt;/div&gt;&lt;div style=&quot;font-size:19px;color:#17364A;font-weight:bold&quot;&gt;cet abonnement ?&lt;/div&gt;" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;verticalAlign=middle;rhombus;fillColor=#E0F4EF;strokeColor=#438879;strokeWidth=2;">
+          <mxGeometry as="geometry" x="555" y="405" width="330" height="104" />
+        </mxCell>
+        <mxCell id="target-choice" parent="1" source="target" target="choice" edge="1" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#668390;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="HOLD" parent="1" value="&lt;div style=&quot;font-size:24px;color:#17364A;font-weight:bold&quot;&gt;HOLD&lt;/div&gt;&lt;div style=&quot;font-size:18px;color:#17364A;font-weight:normal&quot;&gt;Reste sous le MG source&lt;/div&gt;&lt;div style=&quot;font-size:17px;color:#17364A;font-weight:bold&quot;&gt;ALZ-Platform-Connectivity&lt;/div&gt;" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EDF0F3;strokeColor=none;">
+          <mxGeometry as="geometry" x="48" y="559" width="324" height="113" />
+        </mxCell>
+        <mxCell id="choice-HOLD" parent="1" source="choice" target="HOLD" edge="1" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#668390;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="532" />
+              <mxPoint x="210" y="532" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DIRECT" parent="1" value="&lt;div style=&quot;font-size:24px;color:#17364A;font-weight:bold&quot;&gt;DIRECT&lt;/div&gt;&lt;div style=&quot;font-size:18px;color:#17364A;font-weight:normal&quot;&gt;Rejoint la copie du MG&lt;/div&gt;&lt;div style=&quot;font-size:17px;color:#17364A;font-weight:bold&quot;&gt;qual-connectivity&lt;/div&gt;" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F1EC;strokeColor=none;">
+          <mxGeometry as="geometry" x="388" y="559" width="324" height="113" />
+        </mxCell>
+        <mxCell id="choice-DIRECT" parent="1" source="choice" target="DIRECT" edge="1" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#668390;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="532" />
+              <mxPoint x="550" y="532" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NON-PROD" parent="1" value="&lt;div style=&quot;font-size:24px;color:#17364A;font-weight:bold&quot;&gt;NON-PROD&lt;/div&gt;&lt;div style=&quot;font-size:18px;color:#17364A;font-weight:normal&quot;&gt;Rejoint le MG enfant&lt;/div&gt;&lt;div style=&quot;font-size:17px;color:#17364A;font-weight:bold&quot;&gt;qual-connectivity-NON-PROD&lt;/div&gt;" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#DFEEFA;strokeColor=none;">
+          <mxGeometry as="geometry" x="728" y="559" width="324" height="113" />
+        </mxCell>
+        <mxCell id="choice-NON-PROD" parent="1" source="choice" target="NON-PROD" edge="1" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#668390;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="532" />
+              <mxPoint x="890" y="532" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PROD" parent="1" value="&lt;div style=&quot;font-size:24px;color:#17364A;font-weight:bold&quot;&gt;PROD&lt;/div&gt;&lt;div style=&quot;font-size:18px;color:#17364A;font-weight:normal&quot;&gt;Rejoint le MG enfant&lt;/div&gt;&lt;div style=&quot;font-size:17px;color:#17364A;font-weight:bold&quot;&gt;qual-connectivity-PROD&lt;/div&gt;" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E4E9FA;strokeColor=none;">
+          <mxGeometry as="geometry" x="1068" y="559" width="324" height="113" />
+        </mxCell>
+        <mxCell id="choice-PROD" parent="1" source="choice" target="PROD" edge="1" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#668390;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="532" />
+              <mxPoint x="1230" y="532" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="condition" parent="1" value="&lt;div style=&quot;font-size:20px;color:#17364A;font-weight:bold&quot;&gt;Quand créer les deux MG enfants ?&lt;/div&gt;&lt;div style=&quot;font-size:18px;color:#17364A;font-weight:normal&quot;&gt;Dès que le mapping prévoit la paire, ou dès le premier abonnement PROD ou NON-PROD d’un MG DIRECT comme Connectivity. Un 7ᵉ niveau bloque le plan.&lt;/div&gt;" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;verticalAlign=middle;rounded=1;arcSize=12;align=left;spacingLeft=16;fillColor=#FFF4DB;strokeColor=none;">
+          <mxGeometry as="geometry" x="48" y="704" width="1344" height="75" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
