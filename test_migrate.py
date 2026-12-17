@@ -126,6 +126,34 @@ class Campaign(unittest.TestCase):
             self.call("move")
         self.assertFalse(self.writes)
 
+    def test_edit_direct_plan(self):
+        plan = m.load("plan.json")
+        group = plan["directGroups"]["ALZ-Platform"]
+        group.update(id="platform-new",display="Shared Platform")
+        group["subscriptions"][uid(6)]["environment"] = "PROD"
+        m.save("plan.json",plan)
+        self.call("plan",from_plan=True)
+        plan = m.load("plan.json")
+        self.assertEqual(plan["targets"]["platform-new"]["display"],"Shared Platform")
+        self.assertEqual(plan["targets"]["platform-new"]["parent"],m.SOURCE+"-V2")
+        self.assertEqual(plan["targets"]["platform-new-PROD"]["parent"],"platform-new")
+        self.assertEqual(plan["subscriptions"][uid(6)]["target"],"platform-new-PROD")
+        self.token = m.digest(plan)
+        self.call("stage")
+        self.call("verify")
+        self.call("move",subscription=uid(6),environment="PROD")
+        self.assertEqual(self.subs[uid(6)],"platform-new-PROD")
+
+    def test_reject_direct_reparent(self):
+        original = m.load("mapping.json")
+        plan = m.load("plan.json")
+        groups = plan["directGroups"]
+        groups[m.SOURCE]["subscriptions"][uid(6)] = groups["ALZ-Platform"]["subscriptions"].pop(uid(6))
+        m.save("plan.json",plan)
+        with self.assertRaisesRegex(ValueError,"parent changed"):
+            self.call("plan",from_plan=True)
+        self.assertEqual(m.load("mapping.json"),original)
+
     def test_roundtrip(self):
         self.call("stage")
         count=len(self.writes)

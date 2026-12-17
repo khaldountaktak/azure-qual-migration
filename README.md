@@ -59,8 +59,8 @@ Le dossier local `qual-state/` contient des données de sécurité sensibles. Le
 |---|---|
 | source.json | Instantané des groupes, abonnements et objets directs. Ne pas éditer. |
 | policy-counts.json | Comparaison des nombres d’affectations avec les captures. |
-| mapping.json | Seul fichier à adapter. Relire tous les IDs cibles avant la création. |
-| plan.json | Parents, cibles, rôles, corps ARM prévus et références aux futures identités système. |
+| mapping.json | Mapping de référence. Relire tous les IDs cibles avant la création. |
+| plan.json | Bloc éditable directGroups, parents, cibles, rôles, corps ARM prévus et références aux futures identités système. |
 | identities.json | Après préparation avec identités système, table ancien principal → nouveau principal. |
 | stage.json, verified.json, events.jsonl | Reprise, contrôle du plan et journal des tentatives et déplacements. Le journal n’est pas un verrou distribué. |
 
@@ -82,6 +82,29 @@ Exemple de valeur d’une entrée de `groups` pour OCP dans `mapping.json` :
 ```
 
 Pour chaque entrée de `subscriptions`, conserver la clé GUID et la valeur de `source`. Modifier uniquement `environment`. Les valeurs possibles sont `HOLD` pour laisser en place, `NON-PROD` ou `PROD` pour un groupe dédoublé et `DIRECT` pour la copie du parent sans dédoublement. Tous les abonnements démarrent sur HOLD. Garder les autres sur HOLD pour le pilote. Figer les groupes dès le premier stage. Les abonnements déjà déplacés doivent conserver leur destination lors des vagues suivantes.
+
+### Paramétrer les groupes DIRECT dans plan.json
+
+Après `./migrate.sh plan`, le bloc `directGroups` contient chaque MG dont le mapping a un objet `environments` vide, y compris les groupes sans abonnement. La clé est l’ID source. Modifier `id` et `display` pour configurer séparément l’ID et le nom affiché de sa copie. Chaque abonnement figure sous son parent source et propose un champ `environment`. Exemple d’entrée dans ce bloc :
+
+```json
+{
+  "ALZ-Platform-Connectivity": {
+    "id": "qual-connectivity",
+    "display": "Connectivité QUAL",
+    "subscriptions": {
+      "00000000-0000-0000-0000-000000000001": {
+        "display": "Abonnement exemple",
+        "environment": "NON-PROD"
+      }
+    }
+  }
+}
+```
+
+Avec cette entrée, la destination est `qual-connectivity → qual-connectivity-NON-PROD → abonnement`. Le premier choix PROD ou NON-PROD prévoit les deux groupes enfants. DIRECT conserve l’abonnement directement sous la copie du parent. HOLD le laisse en attente. Choisir les branches qui auront besoin de ces groupes avant le premier stage, même si les déplacements se feront plus tard.
+
+Après édition, exécuter **`./migrate.sh plan --from-plan`**. La commande valide les parents à partir de l’inventaire, enregistre les paramètres dans `mapping.json` et recalcule les destinations, la gouvernance et le SHA256. Utiliser cette nouvelle empreinte pour la suite. Un simple `plan` régénère le fichier depuis le mapping. Pour une campagne existante, générer le nouveau format avec `plan` et relancer `verify` avant la prochaine bascule.
 
 ## 4. Préparation et pilote
 

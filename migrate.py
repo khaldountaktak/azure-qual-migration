@@ -221,6 +221,34 @@ def discover(identity):
     print(len(groups), "groups,", len(subs), "subscriptions. Review mapping.json and source.json.")
 
 
+def direct_groups(base, config):
+    groups = {name:dict(id=g["id"], display=g["display"], subscriptions={})
+              for name,g in config["groups"].items() if not g["environments"]}
+    for sid, sub in base["subscriptions"].items():
+        if sub["source"] in groups:
+            groups[sub["source"]]["subscriptions"][sid] = dict(
+                display=sub["display"], environment=config["subscriptions"][sid]["environment"])
+    return groups
+
+
+def import_direct_groups(base, config, plan):
+    require(plan["snapshot"] == digest(base), "Wrong plan snapshot")
+    expected = direct_groups(base, config)
+    edited = plan["directGroups"]
+    require(edited.keys() == expected.keys(), "Direct group list changed")
+    for name, group in edited.items():
+        require(group.keys() == expected[name].keys(), "Unexpected fields on "+name)
+        children = group["subscriptions"]
+        require(children.keys() == expected[name]["subscriptions"].keys(),
+                "Subscription parent changed on "+name)
+        config["groups"][name].update(id=group["id"], display=group["display"])
+        for sid, sub in children.items():
+            require(sub.keys() == {"display","environment"} and
+                    sub["display"] == base["subscriptions"][sid]["display"],
+                    "Only subscription environment is editable: "+sid)
+            config["subscriptions"][sid]["environment"] = sub["environment"]
+
+
 def build(base, config):
     require(config["snapshot"] == digest(base), "Snapshot mismatch")
     old, targets, moves = base["groups"], {}, {}
@@ -234,20 +262,27 @@ def build(base, config):
         require(isinstance(label,str) and 0<len(label.strip())<=256, f"Invalid display: {name}")
         targets[name] = dict(parent=above, depth=depth, display=label)
         used.add(name.lower())
+    destinations = {}
+    classified_parents = {sub["source"] for sub in config["subscriptions"].values()
+                          if sub["environment"] in ENV}
     for name, g in sorted(old.items(), key=lambda row: row[1]["depth"]):
         m = mapping[name]
         above = tenant if name == SOURCE else mapping[g["parent"]]["id"]
         add(m["id"], m["display"], above, g["depth"])
         envs = m["environments"]
         require(isinstance(envs,dict) and (not envs or set(envs)==set(ENV)), name+" needs both environments")
+        if not envs and name in classified_parents:
+            envs = {e:m["id"]+"-"+e for e in ENV}
+        destinations[name] = dict(envs)
+        if not m["environments"]:
+            destinations[name]["DIRECT"] = m["id"]
         for e, target in envs.items():
             add(target, e, m["id"], g["depth"]+1)
     require(config["subscriptions"].keys() == base["subscriptions"].keys(), "Subscription list changed")
     for sid, sub in config["subscriptions"].items():
         src, env = sub["source"], sub["environment"]
         require(src == base["subscriptions"][sid]["source"], f"Wrong source {sid}")
-        m = mapping[src]
-        choices = m["environments"] or {"DIRECT":m["id"]}
+        choices = destinations[src]
         require(env == "HOLD" or env in choices, f"Bad mapping for {sid}: {env}")
         moves[sid] = dict(source=src, target=choices.get(env), environment=env)
     return targets, moves
@@ -500,12 +535,21 @@ def run(args):
     if action == "discover":
         return discover(account())
     base, cfg = load("source.json"), load("mapping.json")
+    importing = getattr(args,"from_plan",False)
+    if importing:
+        require(action == "plan", "--from-plan requires plan")
+        import_direct_groups(base,cfg,load("plan.json"))
     targets, moves = build(base,cfg)
     specs, ids, roles = make_specs(base,cfg)
-    plan = dict(identity=base["identity"], targets=targets, subscriptions=moves, writes=specs,
+    plan = dict(directGroups=direct_groups(base,cfg), identity=base["identity"], targets=targets, subscriptions=moves, writes=specs,
                 policyPrincipals=ids, customRoles=roles, snapshot=cfg["snapshot"])
     token = digest(plan)
     if action == "plan":
+        if importing:
+            if (STATE/"stage.json").exists():
+                require(load("stage.json")["groups"] == digest(targets),
+                        "Target hierarchy already staged. Keep its IDs, names and environment groups.")
+            save("mapping.json",cfg)
         save("plan.json",plan)
         print(f"{len(targets)} target MGs, {len(specs)} governance objects")
         for label in ("HOLD",*ENV,"DIRECT"):
@@ -587,6 +631,7 @@ def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument("action", choices=["discover","plan","preflight","stage","verify","status","move","rollback"])
+    parser.add_argument("--from-plan", action="store_true", help="Import edited directGroups and regenerate plan")
     parser.add_argument("--state", default="qual-state", help="Private working directory")
     parser.add_argument("--apply", help="Reviewed plan SHA256, required for every write")
     parser.add_argument("--subscription", help="One explicit subscription GUID")
