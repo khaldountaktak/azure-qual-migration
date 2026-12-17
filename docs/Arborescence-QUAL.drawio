@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="1 · Déroulement" id="p1">
+    <mxGraphModel page="1" pageWidth="1200" pageHeight="940" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="Comment le kit reconstruit la hiérarchie Azure" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#123449;strokeColor=#123449;fontColor=#ffffff;fontSize=29;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="40" y="24" width="1120" height="64" />
+        </mxCell>
+        <mxCell id="sub" parent="1" vertex="1" value="QUAL   /   Du relevé de la branche source à la vérification de sa copie sous le Tenant Root Group" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#edf4f6;strokeColor=#edf4f6;fontColor=#244457;fontSize=16;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="40" y="94" width="1120" height="42" />
+        </mxCell>
+        <mxCell id="c0" parent="1" vertex="1" value="discover" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#165575;strokeColor=#165575;fontColor=#ffffff;fontSize=18;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="40" y="156" width="203" height="83" />
+        </mxCell>
+        <mxCell id="d0" parent="1" vertex="1" value="Parcourir AZURE-LANDING-ZONE avec le service principal. Relever chaque ID, parent et profondeur, les abonnements enfants et la gouvernance directe." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#e4f1fa;fontColor=#143a53;fontSize=16;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="260" y="156" width="536" height="83" />
+        </mxCell>
+        <mxCell id="n0" parent="1" vertex="1" value="source.json • inventaire de référence&#10;mapping.json • abonnements sur HOLD" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e5f3ed;strokeColor=#e5f3ed;fontColor=#214b40;fontSize=15;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="813" y="156" width="347" height="83" />
+        </mxCell>
+        <mxCell id="c1" parent="1" vertex="1" value="plan" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#165575;strokeColor=#165575;fontColor=#ffffff;fontSize=18;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="40" y="263" width="203" height="83" />
+        </mxCell>
+        <mxCell id="d1" parent="1" vertex="1" value="Lire les paramètres de chaque MG. Calculer les parents cibles, les groupes d’environnement, les destinations et les objets de gouvernance à recréer." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#e4f1fa;fontColor=#143a53;fontSize=16;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="260" y="263" width="536" height="83" />
+        </mxCell>
+        <mxCell id="n1" parent="1" vertex="1" value="plan.json • cibles et affectations&#10;Voir le calcul détaillé dans l’onglet 2." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e5f3ed;strokeColor=#e5f3ed;fontColor=#214b40;fontSize=15;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="813" y="263" width="347" height="83" />
+        </mxCell>
+        <mxCell id="c0_c1" parent="1" edge="1" source="c0" target="c1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="c2" parent="1" vertex="1" value="plan --from-plan" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#165575;strokeColor=#165575;fontColor=#ffffff;fontSize=18;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="40" y="370" width="203" height="83" />
+        </mxCell>
+        <mxCell id="d2" parent="1" vertex="1" value="Après édition de directGroups, contrôler la liste des enfants de chaque MG, intégrer les IDs, les noms et les choix d’environnement, puis recalculer le plan." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#e4f1fa;fontColor=#143a53;fontSize=16;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="260" y="370" width="536" height="83" />
+        </mxCell>
+        <mxCell id="n2" parent="1" vertex="1" value="mapping.json actualisé&#10;Nouvelle empreinte SHA256 à relire" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e5f3ed;strokeColor=#e5f3ed;fontColor=#214b40;fontSize=15;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="813" y="370" width="347" height="83" />
+        </mxCell>
+        <mxCell id="c1_c2" parent="1" edge="1" source="c1" target="c2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="c3" parent="1" vertex="1" value="preflight" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#165575;strokeColor=#165575;fontColor=#ffffff;fontSize=18;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="40" y="477" width="203" height="83" />
+        </mxCell>
+        <mxCell id="d3" parent="1" vertex="1" value="Pour l’abonnement pilote, rechercher les affectations temporaires et les références aux anciens rôles, stratégies ou exemptions qui demandent un traitement." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#e4f1fa;fontColor=#143a53;fontSize=16;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="260" y="477" width="536" height="83" />
+        </mxCell>
+        <mxCell id="n3" parent="1" vertex="1" value="Conflit détecté → examiner la dépendance&#10;puis relancer le contrôle." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e5f3ed;strokeColor=#e5f3ed;fontColor=#214b40;fontSize=15;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="813" y="477" width="347" height="83" />
+        </mxCell>
+        <mxCell id="c2_c3" parent="1" edge="1" source="c2" target="c3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="c4" parent="1" vertex="1" value="stage --apply" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#165575;strokeColor=#165575;fontColor=#ffffff;fontSize=18;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="40" y="584" width="203" height="83" />
+        </mxCell>
+        <mxCell id="d4" parent="1" vertex="1" value="Avec l’empreinte validée, contrôler la source et les collisions. Créer la racine sœur puis chaque groupe sous le parent prévu. Vérifier la topologie vide." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#e4f1fa;fontColor=#143a53;fontSize=16;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="260" y="584" width="536" height="83" />
+        </mxCell>
+        <mxCell id="n4" parent="1" vertex="1" value="Reprise → vérifier les groupes existants&#10;Un parent ou un nom divergent bloque la suite." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e5f3ed;strokeColor=#e5f3ed;fontColor=#214b40;fontSize=15;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="813" y="584" width="347" height="83" />
+        </mxCell>
+        <mxCell id="c3_c4" parent="1" edge="1" source="c3" target="c4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="c5" parent="1" vertex="1" value="stage · gouvernance" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#165575;strokeColor=#165575;fontColor=#ffffff;fontSize=18;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="40" y="691" width="203" height="83" />
+        </mxCell>
+        <mxCell id="d5" parent="1" vertex="1" value="Créer les rôles personnalisés pris en charge, les définitions et initiatives Policy, les affectations et exemptions, puis le RBAC direct. Résoudre les nouvelles identités système." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#e4f1fa;fontColor=#143a53;fontSize=16;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="260" y="691" width="536" height="83" />
+        </mxCell>
+        <mxCell id="n5" parent="1" vertex="1" value="Les règles du Tenant Root sont héritées.&#10;Les droits externes des identités sont à vérifier." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e5f3ed;strokeColor=#e5f3ed;fontColor=#214b40;fontSize=15;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="813" y="691" width="347" height="83" />
+        </mxCell>
+        <mxCell id="c4_c5" parent="1" edge="1" source="c4" target="c5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="c6" parent="1" vertex="1" value="verify → move" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#165575;strokeColor=#165575;fontColor=#ffffff;fontSize=18;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="40" y="798" width="203" height="83" />
+        </mxCell>
+        <mxCell id="d6" parent="1" vertex="1" value="Comparer l’arbre et les objets directs au plan. Après validation, move rattache un abonnement à sa destination et contrôle ses deux parents." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#e4f1fa;fontColor=#143a53;fontSize=16;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="260" y="798" width="536" height="83" />
+        </mxCell>
+        <mxCell id="n6" parent="1" vertex="1" value="status → constater le rattachement&#10;rollback → revenir au parent source consigné" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e5f3ed;strokeColor=#e5f3ed;fontColor=#214b40;fontSize=15;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="813" y="798" width="347" height="83" />
+        </mxCell>
+        <mxCell id="c5_c6" parent="1" edge="1" source="c5" target="c6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2 · Calcul des parents" id="p2">
+    <mxGraphModel page="1" pageWidth="1200" pageHeight="940" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="Comment le plan choisit chaque parent" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#123449;strokeColor=#123449;fontColor=#ffffff;fontSize=29;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="40" y="24" width="1120" height="64" />
+        </mxCell>
+        <mxCell id="sub" parent="1" vertex="1" value="Le mapping associe chaque ID source à un ID cible et à un nom affiché. Le script traite les MG par profondeur croissante." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#edf4f6;strokeColor=#edf4f6;fontColor=#244457;fontSize=16;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="40" y="94" width="1120" height="42" />
+        </mxCell>
+        <mxCell id="g" parent="1" vertex="1" value="Pour chaque MG source, est-ce AZURE-LANDING-ZONE ?" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#165575;strokeColor=#165575;fontColor=#ffffff;fontSize=17;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="380" y="160" width="440" height="64" />
+        </mxCell>
+        <mxCell id="root" parent="1" vertex="1" value="Racine cible → parent = Tenant Root Group" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#e4f1fa;fontColor=#143a53;fontSize=17;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="90" y="276" width="425" height="66" />
+        </mxCell>
+        <mxCell id="child" parent="1" vertex="1" value="Autre MG → parent = ID cible du parent source" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#e4f1fa;fontColor=#143a53;fontSize=17;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="685" y="276" width="425" height="66" />
+        </mxCell>
+        <mxCell id="g_root" parent="1" edge="1" source="g" target="root" value="Oui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="g_child" parent="1" edge="1" source="g" target="child" value="Non" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="add" parent="1" vertex="1" value="Inscrire le MG cible dans le plan avec son ID, son nom et son parent. Refuser les collisions d’ID ou un niveau supérieur à 6." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#e4f1fa;fontColor=#143a53;fontSize=17;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="310" y="400" width="580" height="80" />
+        </mxCell>
+        <mxCell id="root_add" parent="1" edge="1" source="root" target="add" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="child_add" parent="1" edge="1" source="child" target="add" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="env" parent="1" vertex="1" value="Deux environnements configurés, ou au moins un enfant classé PROD ou NON-PROD dans un groupe DIRECT ?" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#165575;strokeColor=#165575;fontColor=#ffffff;fontSize=17;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="310" y="520" width="580" height="72" />
+        </mxCell>
+        <mxCell id="add_env" parent="1" edge="1" source="add" target="env" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="pair" parent="1" vertex="1" value="Ajouter PROD et NON-PROD sous la copie de ce MG. Contrôler aussi les IDs et la profondeur des deux enfants." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#e4f1fa;fontColor=#143a53;fontSize=17;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="65" y="645" width="475" height="72" />
+        </mxCell>
+        <mxCell id="single" parent="1" vertex="1" value="Conserver la copie du MG comme destination DIRECT disponible." style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#e4f1fa;fontColor=#143a53;fontSize=17;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="660" y="645" width="475" height="72" />
+        </mxCell>
+        <mxCell id="env_pair" parent="1" edge="1" source="env" target="pair" value="Oui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="env_single" parent="1" edge="1" source="env" target="single" value="Non" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="route" parent="1" vertex="1" value="Pour chaque abonnement, retrouver son MG source dans l’inventaire et consulter les destinations de ce seul MG.&#10;PROD / NON-PROD → enfant correspondant     •     DIRECT → copie du MG si autorisé&#10;HOLD → déplacement différé     •     Parent modifié ou choix invalide → arrêt" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#e5f3ed;strokeColor=#e5f3ed;fontColor=#214b40;fontSize=17;fontFamily=Helvetica;spacing=8;">
+          <mxGeometry as="geometry" x="185" y="777" width="830" height="110" />
+        </mxCell>
+        <mxCell id="pair_route" parent="1" edge="1" source="pair" target="route" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="single_route" parent="1" edge="1" source="single" target="route" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#587684;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
